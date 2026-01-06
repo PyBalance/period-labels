@@ -40,6 +40,8 @@ uv pip install "git+https://github.com/PyBalance/period-labels"
 
 ## 使用
 
+### 作为命令行工具（CLI）
+
 ```bash
 period-label --start 2023-12-31 --end 2024-12-31 --mode balanced
 # 2024年
@@ -49,6 +51,17 @@ period-label --start 2023-12-31 --end 2024-12-31 --mode balanced
 
 ```bash
 period-label --help
+```
+
+### 作为库引用（import）
+
+```python
+from datetime import date
+
+from period_labels import PeriodLabelMode, period_label
+
+print(period_label(date(2023, 12, 31), date(2024, 12, 31), PeriodLabelMode.BALANCED))
+# 2024年
 ```
 
 ## 开发
